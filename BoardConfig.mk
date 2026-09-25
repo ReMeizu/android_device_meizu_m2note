@@ -105,6 +105,31 @@ BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_MTK := true
 BOARD_BLUETOOTH_DOES_NOT_USE_RFKILL := true
 
+# Shims
+TARGET_LD_SHIM_LIBS += \
+    /vendor/lib/libvcodecdrv.so|/vendor/lib/libshim_vcodec_m2note.so \
+    /vendor/lib/libMtkOmxVdec.so|/vendor/lib/libshim_vcodec_m2note.so \
+    /vendor/lib/libmtkjpeg.so|/vendor/lib/libshim_vcodec_m2note.so \
+    /vendor/lib/libvcodec_utility.so|/vendor/lib/libshim_vcodec_m2note.so \
+    /vendor/lib64/libvcodec_utility.so|/vendor/lib64/libshim_vcodec_m2note.so \
+    /vendor/bin/mtk_agpsd|/vendor/lib/libshim_icu53_m2note.so \
+    /vendor/lib/libdrmmtkutil.so|/vendor/lib/libshim_icu53_m2note.so \
+    /vendor/lib64/libdrmmtkutil.so|/vendor/lib64/libshim_icu53_m2note.so \
+    /vendor/lib/libmzplayer.so|/vendor/lib/libshim_icu53_m2note.so \
+    /vendor/lib64/libmzplayer.so|/vendor/lib64/libshim_icu53_m2note.so \
+    /vendor/lib/libtaglib.so|/vendor/lib/libshim_icu53_m2note.so \
+    /vendor/lib64/libtaglib.so|/vendor/lib64/libshim_icu53_m2note.so \
+    /vendor/lib/libcam_utils.so|/vendor/lib/libmtkshim_gui.so \
+    /vendor/lib64/libcam_utils.so|/vendor/lib64/libmtkshim_gui.so \
+    /vendor/lib/libmtk_mmutils.so|/vendor/lib/libmtkshim_gui.so \
+    /vendor/lib64/libmtk_mmutils.so|/vendor/lib64/libmtkshim_gui.so \
+    /vendor/lib/libcam.client.so|/vendor/lib/libmtkshim_gui.so \
+    /vendor/lib64/libcam.client.so|/vendor/lib64/libmtkshim_gui.so \
+    /vendor/lib/libmmsdkservice.feature.so|/vendor/lib/libmtkshim_gui.so \
+    /vendor/lib/libmmsdkservice.feature.so|/vendor/lib/libmtkshim_ui.so \
+    /vendor/lib64/libmmsdkservice.feature.so|/vendor/lib64/libmtkshim_gui.so \
+    /vendor/lib64/libmmsdkservice.feature.so|/vendor/lib64/libmtkshim_ui.so
+
 # RIL
 BOARD_PROVIDES_LIBRIL := true
 TARGET_SPECIFIC_HEADER_PATH := vendor/mediatek/include

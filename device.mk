@@ -143,6 +143,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     forge_vendor_firmware_link
 
+# Shims
+PRODUCT_PACKAGES += \
+    libshim_vcodec_m2note \
+    libshim_icu53_m2note
+
 # Blob modules that vendor/mediatek links against by name, defined in
 # vendor/meizu/m2note.
 PRODUCT_PACKAGES += \
