@@ -82,6 +82,9 @@ TARGET_SCREEN_HEIGHT := 1920
 # Properties
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 
+# SELinux
+SELINUX_IGNORE_NEVERALLOWS := true
+
 # Seccomp
 BOARD_SECCOMP_POLICY := $(DEVICE_PATH)/seccomp
 
