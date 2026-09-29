@@ -1,0 +1,19 @@
+# Create /data/nvram before starting NVRAM consumers.
+# This board uses a real directory, not an /nvdata symlink.
+
+# The AOSP Bluetooth HAL aborts without an address property; m2note-bdaddr.sh
+# publishes the NVRAM address as persist.service.bdroid.bdaddr. The HAL also
+# reads BT_Addr through libnvram, hence the chown. Both wait for nvram_daemon,
+# which restores BT_Addr only after post-fs-data.
+# No seclabel yet: this only works with permissive SELinux.
+service m2note_bdaddr /vendor/bin/sh /vendor/bin/m2note-bdaddr.sh
+    class core
+    user root
+    group root bluetooth
+    oneshot
+    disabled
+
+on property:service.nvram_init=Ready
+    chown root bluetooth /data/nvram/APCFG/APRDEB/BT_Addr
+    chmod 0660 /data/nvram/APCFG/APRDEB/BT_Addr
+    start m2note_bdaddr

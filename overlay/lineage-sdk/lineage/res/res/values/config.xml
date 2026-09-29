@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     lineage-sdk overlay for the Meizu M2 Note.
+
+     config_deviceHardwareKeys bit field:
+       1 Home, 2 Back, 4 Menu, 8 Assist, 16 AppSwitch, 32 Camera, 64 Volume.
+     The device has a single front key (mTouch home button) and a volume
+     rocker: 1 + 64 = 65. Keep in sync with qemu.hw.mainkeys=1 in system.prop.
+-->
+<resources>
+    <integer name="config_deviceHardwareKeys">65</integer>
+    <integer name="config_longPressOnHomeBehavior">2</integer>
+</resources>

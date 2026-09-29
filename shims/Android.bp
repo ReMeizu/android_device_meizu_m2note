@@ -1,0 +1,12 @@
+// Vendor processes link in the vendor namespace, so a blob that needs a
+// framework-only library fails to load unless /vendor provides that soname.
+
+// libgui is VNDK-private, so the blobs cannot reach the system copy. This
+// empty library takes the libgui soname and only pulls in libgui_vendor.
+cc_library_shared {
+    name: "libm2noteshim_gui",
+    stem: "libgui",
+    vendor: true,
+    srcs: ["stub.cpp"],
+    shared_libs: ["libgui_vendor"],
+}

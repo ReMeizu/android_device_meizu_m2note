@@ -1,0 +1,39 @@
+# First-stage init mounts /system and /vendor before switch_root.
+# The vendor image uses the board custom partition.
+
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/system                   /system      ext4    ro,barrier=1                                                          wait,first_stage_mount
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/custom                   /vendor      ext4    ro,barrier=1                                                          wait,first_stage_mount
+
+# /data is not encrypted.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/userdata                 /data        ext4    noatime,nosuid,nodev,noauto_da_alloc,discard                           wait,check
+# nofail: a missing /cache must not fail mount_all, or zygote never starts.
+# Not formattable: new mke2fs defaults may enable features the old kernel lacks.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/cache                    /cache       ext4    noatime,nosuid,nodev,noauto_da_alloc,discard                           wait,check,nofail
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/metadata                 /metadata    ext4    noatime,nosuid,nodev,discard                                          wait,formattable,first_stage_mount
+
+# nofail: a failed protect/nvdata mount must not stop the boot; the log then
+# shows that NVRAM or IMEI is missing. formattable only covers empty partitions.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect1                 /protect_f   ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc               wait,check,formattable,nofail
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/protect2                 /protect_s   ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc               wait,check,formattable,nofail
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/nvdata                   /nvdata      ext4    noatime,nosuid,nodev,noauto_da_alloc,discard                           wait,check,formattable,nofail
+
+# Removable / OTG
+/devices/mtk-msdc.0/11240000.msdc1*                                            auto         auto    defaults                                                              voldmanaged=sdcard1:auto
+/devices/platform/mt_usb*                                                      auto         vfat    defaults                                                              voldmanaged=usbotg:auto
+
+# Raw partitions the framework / recovery want to know about by name
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/frp                      /persistent  emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/nvram                    /nvram       emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/proinfo                  /proinfo     emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/lk                       /bootloader  emmc    defaults                                                              defaults
+# para holds the bootloader control block; there is no "misc" partition.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/para                     /misc        emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/boot                     /boot        emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/recovery                 /recovery    emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/logo                     /logo        emmc    defaults                                                              defaults
+# expdb holds the crash dump; never write to it.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/expdb                    /expdb       emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/secro                    /secro       emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/seccfg                   /seccfg      emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee1                     /tee1        emmc    defaults                                                              defaults
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/tee2                     /tee2        emmc    defaults                                                              defaults

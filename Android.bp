@@ -1,0 +1,5 @@
+// Soong has no TARGET_DEVICE guard: modules in the root namespace get install
+// rules in every product of the workspace. Keep this tree's modules in their
+// own namespace, exported to Make only through PRODUCT_SOONG_NAMESPACES.
+soong_namespace {
+}

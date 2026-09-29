@@ -1,0 +1,113 @@
+# Properties needed before mount_all belong in PRODUCT_PROPERTY_OVERRIDES:
+# /vendor/build.prop is not available before the vendor partition is mounted.
+
+# Platform
+ro.board.platform=mt6753
+ro.mediatek.platform=MT6753
+ro.mediatek.chip_ver=S01
+ro.mediatek.version.release=alps-mp-m0.mp1-V2.39.1_wtk6753.65u.m0_P16
+
+# HALs (the GPS HAL is named after the device, not the SoC)
+ro.hardware.gps=m2note
+ro.hardware.power=mt6753
+
+# Display (nt35532_fhd_dsi_vdo_sharp panel, mounted upside down)
+ro.sf.hwrotation=180
+
+# Connectivity combo chip
+persist.mtk.wcn.combo.chipid=0x0337
+persist.mtk.wcn.fwlog.status=0
+service.wcn.driver.ready=no
+persist.mtk.combo.coredump=no
+
+# Wi-Fi
+mediatek.wlan.chip=CONSYS_MT6735
+mediatek.wlan.module.postfix=_consys_mt6735
+ro.mediatek.wlan.wsc=1
+ro.mediatek.wlan.p2p=1
+mediatek.wlan.ctia=0
+ro.mtk_wlan_support=1
+wifi.tethering.interface=wlan0
+wifi.interface=wlan0
+wifi.direct.interface=p2p0
+wifi.supplicant_scan_interval=180
+
+# Bluetooth
+ro.mtk_bt_support=1
+
+# Telephony (dual SIM, LTE)
+rild.libpath=/vendor/lib64/mtk-ril.so
+rild.libargs=-d /dev/ttyC0
+ro.telephony.sim.count=2
+ro.telephony.default_network=20,20
+persist.radio.multisim.config=dsds
+persist.radio.default.sim=0
+persist.radio.mobile.data=0,0
+persist.radio.fd.counter=15
+persist.radio.fd.off.counter=5
+persist.radio.fd.r8.counter=15
+persist.radio.fd.off.r8.counter=5
+ril.current.share_modem=2
+ril.external.md=0
+ril.telephony.mode=0
+ro.mtk_enable_md1=1
+ro.mtk_lte_support=1
+ro.mtk_gemini_support=1
+ro.mtk_gemini_enhancement=1
+persist.gemini.sim_num=2
+ro.gemini.smart_sim_switch=false
+ro.mtk_sim_hot_swap=1
+ro.mtk_world_phone=1
+ro.mtk_eap_sim_aka=1
+ro.mtk_rild_read_imsi=1
+ro.mtk_flight_mode_power_off_md=1
+ril.flightmode.poweroffMD=1
+persist.md.perm.checked=1
+keyguard.no_require_sim=true
+bgw.current3gband=0
+
+# GPS
+ro.mtk_gps_support=1
+ro.mtk_agps_app=1
+
+# Audio
+ro.camera.sound.forced=0
+ro.audio.silent=0
+persist.af.audio_patch_fm=1
+# The legacy audio HAL leaves get_capture_position unset; tell the wrapper
+# not to call it, or audioserver crashes on microphone capture.
+ro.audio.legacy_hal_no_capture_position=1
+
+# Camera
+media.stagefright.legacyencoder=true
+media.stagefright.less-secure=true
+camera.disable_zsl_mode=1
+
+# FM radio
+fmradio.driver.enable=0
+
+# MiraVision / WFD
+persist.sys.display.clearMotion=0
+ro.mtk_clearmotion_support=0
+wfd.dummy.enable=1
+persist.debug.wfd.enable=1
+
+# USB
+ro.sys.usb.mtp.whql.enable=0
+ro.sys.usb.storage.type=mtp
+ro.vold.umsdirtyratio=20
+ro.sys.usb.bicr=no
+ro.sys.usb.charging.only=yes
+
+# FRP (by-name path rather than a fixed partition number)
+ro.frp.pst=/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/frp
+
+# Misc
+ro.oem_unlock_supported=1
+ro.mtk_cta_set=1
+sys.ipo.pwrdncap=2
+
+# VINTF: no framework compatibility matrix lists kernel 3.18, so the runtime
+# kernel check fails on every boot and shows the "internal problem" dialog.
+# Skip only the kernel check; HAL and manifest checks stay enabled.
+ro.vendor.vintf.legacy_kernel=true

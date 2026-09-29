@@ -1,0 +1,2 @@
+# prebuilt-kernel/Image.gz-dtb is tracked on purpose: BoardConfig.mk checks
+# it against prebuilt-kernel/EXPECTED.txt. Do not ignore it.

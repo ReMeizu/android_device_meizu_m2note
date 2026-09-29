@@ -1,45 +1,33 @@
-# This branch targets Android 9 only.
-ifneq ($(PLATFORM_SDK_VERSION),28)
-$(error lineage_m2note requires LineageOS 16.0 / Android SDK 28)
-endif
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
 
-# Inherit from those products
+# Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+
+# Inherit from m2note device
 $(call inherit-product, device/meizu/m2note/device.mk)
 
-# Overlays
-DEVICE_PACKAGE_OVERLAYS += device/meizu/m2note/overlay
+# Inherit some common Lineage stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Device identifier
+# Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_m2note
 PRODUCT_DEVICE := m2note
-PRODUCT_BRAND := meizu
+PRODUCT_BRAND := Meizu
 PRODUCT_MANUFACTURER := Meizu
 PRODUCT_MODEL := M2 Note
-PRODUCT_RELEASE_NAME := m2note
-TARGET_OTA_ASSERT_DEVICE := m2note,m571,M571H
-PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=lineage_m2note \
-    PRODUCT_DEVICE=m2note \
-    TARGET_DEVICE=m2note
-
-LINEAGE_BUILD := m2note
-
-# The vendor blobs come from Android 6.0 (API 23); no full Treble.
-PRODUCT_SHIPPING_API_LEVEL := 23
-PRODUCT_FULL_TREBLE_OVERRIDE := false
-
-# Work around profman crashing with SIGBUS while building the boot image.
-PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := false
 
 PRODUCT_GMS_CLIENTID_BASE := android-meizu
 
-# Insecure ADB for development builds
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    ro.secure=0 \
-    ro.debuggable=1 \
-    ro.adb.secure=0 \
-    persist.sys.usb.config=adb \
-    persist.service.adb.enable=1
+# Boot animation
+TARGET_BOOT_ANIMATION_RES := 1080
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    TARGET_DEVICE=m2note \
+    PRODUCT_NAME=m2note
+
+# This branch targets Android 11 only.
+ifneq ($(PLATFORM_SDK_VERSION),30)
+$(error This device branch requires Android 11 / PLATFORM_SDK_VERSION=30)
+endif
