@@ -1,6 +1,6 @@
 # Meizu M2 Note (m2note)
 
-Device tree for the Meizu M2 Note for LineageOS 18.1.
+Device tree for the Meizu M2 Note for LineageOS 20.0.
 
 ## Specifications
 
@@ -16,17 +16,24 @@ Device tree for the Meizu M2 Note for LineageOS 18.1.
 ## Status
 
 - A complete ROM built from this branch has not been tested on the device.
-- Boot, display, touch, Wi-Fi, audio, Bluetooth, sensors: untested.
+- Boot, display, touch, audio, Bluetooth, sensors: untested.
+- Wi-Fi: vendor HAL integration incomplete, untested.
 - Mobile network: untested; proprietary modem firmware required.
 - Camera: legacy vendor HAL, untested.
 - GPS: disabled.
 - SELinux: permissive.
+- The system image is trimmed (bundled apps, CJK fonts) to fit the stock
+  1536 MiB system partition; no repartitioning needed. See
+  [the trim list](fit1536/m2note-fit1536-trim.txt).
 
 ## Building
 
-Sync LineageOS 18.1, place this tree at `device/meizu/m2note`, then:
+Sync LineageOS 20.0, add the local manifest from
+[android_local_manifests_meizu](https://github.com/nomorecoolnicknames/android_local_manifests_meizu)
+(branch `lineage-20.0`) to `.repo/local_manifests/`, then:
 
 ```sh
+repo sync
 source build/envsetup.sh
 breakfast m2note
 brunch m2note
@@ -37,8 +44,7 @@ Required external inputs:
 - The vendor tree at `vendor/meizu/m2note`.
 - A prebuilt kernel at `prebuilt-kernel/Image.gz-dtb` matching
   [EXPECTED.txt](prebuilt-kernel/EXPECTED.txt); the build refuses a missing or
-  different image. The prebuilt is used even though a kernel source path and
-  defconfig are declared.
+  different image.
 - Device config files referenced by `device.mk` but not included here, such as
   `configs/agps_profiles_conf2.xml` and `configs/audio/audio_device.xml`.
 
