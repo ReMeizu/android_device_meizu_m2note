@@ -18,7 +18,6 @@ PRODUCT_PACKAGES += \
     libm2noteshim_gui \
     libcamera_client_vendor \
     libtinyxml \
-    libtinycompress \
     librilutils
 
 # HALs
@@ -27,7 +26,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-impl \
     android.hardware.drm@1.0-impl \
     android.hardware.drm@1.0-service \
-    android.hardware.drm@1.3-service.clearkey \
+    android.hardware.drm@1.4-service.clearkey \
     android.hardware.gatekeeper@1.0-service.software
 
 # Health
@@ -136,10 +135,9 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl \
     libhwc2on1adapter
 
-# Keymaster
+# KeyMint
 PRODUCT_PACKAGES += \
-    android.hardware.keymaster@3.0-impl \
-    android.hardware.keymaster@3.0-service
+    android.hardware.security.keymint-service
 
 # Bluetooth
 PRODUCT_PACKAGES += \
@@ -169,7 +167,6 @@ PRODUCT_PACKAGES += \
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
-    android.hardware.wifi@1.0-service \
     wificond \
     wpa_supplicant \
     hostapd
@@ -193,3 +190,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # USB init
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/init.m2note.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2note.usb.rc
+
+# Trim bundled apps and CJK fonts to fit the stock 1536 MiB system partition.
+PRODUCT_PACKAGES += \
+    m2note_fit1536_trim

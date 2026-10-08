@@ -26,8 +26,3 @@ TARGET_BOOT_ANIMATION_RES := 1080
 PRODUCT_BUILD_PROP_OVERRIDES += \
     TARGET_DEVICE=m2note \
     PRODUCT_NAME=m2note
-
-# This branch targets Android 11 only.
-ifneq ($(PLATFORM_SDK_VERSION),30)
-$(error This device branch requires Android 11 / PLATFORM_SDK_VERSION=30)
-endif

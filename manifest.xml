@@ -1,7 +1,14 @@
 <!--
-  Device VINTF manifest: HIDL services installed by device.mk.
--->
+  Device VINTF manifest.
 
+  With full Treble every HIDL service must be declared here or it cannot
+  register, and a HAL declared but not served blocks its clients. Declare
+  exactly the HIDL services installed by device.mk. Services that ship their
+  own VINTF fragment (keymint, wpa_supplicant, gatekeeper, clearkey) are not
+  repeated here. GNSS is not declared: its legacy HAL cannot load yet.
+
+  target-level 3 is the lowest FCM level Android 13 supports.
+-->
 <manifest version="1.0" type="device" target-level="3">
     <hal format="hidl">
         <name>android.hardware.audio</name>
@@ -137,11 +144,8 @@
             <instance>default</instance>
         </interface>
     </hal>
-
-    <hal format="hidl">
-        <name>android.hardware.keymaster</name>
-        <transport>hwbinder</transport>
-        <version>3.0</version>
-        <interface><name>IKeymasterDevice</name><instance>default</instance></interface>
-    </hal>
+    <!--
+      android.hardware.wifi.supplicant is not declared here: wpa_supplicant
+      serves the AIDL interface and ships its own VINTF fragment.
+    -->
 </manifest>

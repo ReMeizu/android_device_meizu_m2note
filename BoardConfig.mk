@@ -39,9 +39,8 @@ TARGET_OTA_ASSERT_DEVICE := m2note,M571
 # Kernel
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_SOURCE := kernel/meizu/m2note
-TARGET_KERNEL_CONFIG := m2note_defconfig
-TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_KERNEL_SOURCE :=
+TARGET_KERNEL_CONFIG :=
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt-kernel/Image.gz-dtb
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 
@@ -62,6 +61,7 @@ BOARD_MKBOOTIMG_ARGS := \
     --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
     --tags_offset $(BOARD_KERNEL_TAGS_OFFSET) \
     --board m2note
+
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 firmware_class.path=/vendor/firmware androidboot.selinux=permissive androidboot.hardware=mt6735
 
 # Partitions
@@ -101,6 +101,9 @@ BOARD_VNDK_VERSION := current
 # Root folders for MTK NVRAM and protect partitions
 BOARD_ROOT_EXTRA_FOLDERS := nvdata protect_f protect_s
 
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += device/meizu/m2note/sepolicy/vendor
+
 # Recovery
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6735
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
@@ -111,7 +114,6 @@ TARGET_SCREEN_HEIGHT := 1920
 TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP := $(DEVICE_PATH)/vendor.prop
 
-# SELinux
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Seccomp
