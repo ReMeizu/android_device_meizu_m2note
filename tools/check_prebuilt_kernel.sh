@@ -9,8 +9,8 @@ EXP=$2
 
 # Details go to stderr, where make prints them unchanged; stdout carries a
 # short marker that BoardConfig.mk turns into $(error).
-[ -f "$IMG" ] || { echo "ЯДРО НЕ НАЙДЕНО: $IMG" >&2; echo "prebuilt-kernel: ЯДРА НЕТ, см. подробности выше"; exit 0; }
-[ -f "$EXP" ] || { echo "НЕТ ФАЙЛА ОЖИДАНИЙ: $EXP" >&2; echo "prebuilt-kernel: НЕТ ФАЙЛА ОЖИДАНИЙ, см. подробности выше"; exit 0; }
+[ -f "$IMG" ] || { echo "Missing file: $IMG" >&2; echo "prebuilt-kernel: missing input"; exit 0; }
+[ -f "$EXP" ] || { echo "Missing file: $EXP" >&2; echo "prebuilt-kernel: missing input"; exit 0; }
 
 want_md5=$(awk '$1=="MD5"{print $2}' "$EXP")
 have_md5=$(md5sum "$IMG" | cut -d' ' -f1)
@@ -28,23 +28,17 @@ if i >= 0:
     except Exception:
         pass
 m = re.search(rb'Linux version [0-9][^\x00]{0,120}', raw)
-print(m.group(0).decode('utf-8', 'replace') if m else 'версию извлечь не удалось')
+print(m.group(0).decode('utf-8', 'replace') if m else 'version unavailable')
 PY
 )
 
 cat >&2 <<MSG
-ЯДРО В prebuilt-lane УСТАРЕЛО ИЛИ ПОДМЕНЕНО.
-  файл:    $IMG
-  ожидаем: $want_md5
-           $want_ver
-  найдено: $have_md5
-           $have_ver
-Build the pinned m2note-3.18-native source with m2note_defconfig and its own
-compiled DTB. See README.md and prebuilt-kernel/EXPECTED.txt. The appended
-DTB is checked by tools/check_appended_dtb.sh.
-
-ГРАНИЦА ЭТОГО ГЕЙТА: он не проверяет, что prebuilt АКТУАЛЕН.  Совпадение
-md5 означает лишь «образ соответствует дереву»; отстало ли само дерево от
-рабочего ядра — вопрос отдельный, и зелёный ответ на него не отвечает.
+Kernel does not match $EXP
+  file:     $IMG
+  expected: $want_md5  $want_ver
+  found:    $have_md5  $have_ver
+Build m2note_defconfig with its own DTB and verify it with tools/check_appended_dtb.sh.
+Update the expected digest only after verifying the replacement image.
+Matching the digest identifies the image but does not establish that it boots.
 MSG
-echo "prebuilt-kernel: ядро не совпадает с ожидаемым ($have_md5 вместо $want_md5), см. подробности выше"
+echo "prebuilt-kernel: unexpected MD5 ($have_md5 instead of $want_md5)"

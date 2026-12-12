@@ -43,4 +43,4 @@ Required external inputs:
   `keylayout/ACCDET.kl` and `keylayout/AVRCP.kl`.
 
 Related device, common and kernel trees are listed in the
-[source index](https://github.com/nomorecoolnicknames/remeizu/blob/main/SOURCE_INDEX.md).
+[source index](https://github.com/ReMeizu).
