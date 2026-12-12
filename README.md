@@ -28,16 +28,11 @@ Device tree for the Meizu M2 Note for LineageOS 20.0.
 
 ## Building
 
-Sync LineageOS 20.0, add the local manifest from
-[android_local_manifests_meizu](https://github.com/nomorecoolnicknames/android_local_manifests_meizu)
-(branch `lineage-20.0`) to `.repo/local_manifests/`, then:
-
-```sh
-repo sync
-source build/envsetup.sh
-breakfast m2note
-brunch m2note
-```
+This is a standalone device tree. There is no complete public LineageOS 20
+manifest for `m2note`. In a LineageOS 20.0 checkout, place this branch at
+`device/meizu/m2note` and supply the matching dependencies below.
+The [public manifests](https://github.com/ReMeizu/android_local_manifests_meizu)
+cover other product configurations.
 
 Required external inputs:
 
@@ -49,4 +44,12 @@ Required external inputs:
   `configs/agps_profiles_conf2.xml` and `configs/audio/audio_device.xml`.
 
 Related device, common and kernel trees are listed in the
-[source index](https://github.com/nomorecoolnicknames/remeizu/blob/main/SOURCE_INDEX.md).
+[source index](https://github.com/ReMeizu).
+
+After adding the required inputs, build from the Android source root.
+
+```sh
+source build/envsetup.sh
+breakfast m2note
+brunch m2note
+```
