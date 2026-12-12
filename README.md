@@ -43,4 +43,4 @@ Required external inputs:
   `configs/agps_profiles_conf2.xml` and `configs/audio/audio_device.xml`.
 
 Related device, common and kernel trees are listed in the
-[source index](https://github.com/nomorecoolnicknames/remeizu/blob/main/SOURCE_INDEX.md).
+[source index](https://github.com/ReMeizu).
